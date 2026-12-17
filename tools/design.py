@@ -1,118 +1,183 @@
 """Shared design tokens and SVG helpers for the profile assets.
 
-Every image in the README is drawn from these tokens, so type, color and spacing
-stay consistent across sections and across light and dark mode.
+The look follows the portfolio site: soft grey paper, one electric cobalt accent, a lime
+highlighter, deep ink type set in Inter Tight, and small labels in JetBrains Mono.
+
+Both fonts live in tools/fonts (SIL Open Font License). Each SVG embeds a subset holding
+only the characters it uses, so GitHub renders the real typeface. Text is measured from the
+font files themselves, so layout is exact. Needs:  pip install fonttools brotli
 """
-from html import escape
+import base64
+import io
+import re
+from functools import lru_cache
+from html import escape, unescape
+from pathlib import Path
 
-FONT = ("-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', "
-        "'Segoe UI Variable Display', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif")
+from fontTools import subset
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 
-# Apple's system palette. Light values on the left, dark on the right.
-SYSTEM = {
-    "blue": ("#007AFF", "#0A84FF"),
-    "indigo": ("#5856D6", "#5E5CE6"),
-    "purple": ("#AF52DE", "#BF5AF2"),
-    "pink": ("#FF2D55", "#FF375F"),
-    "orange": ("#FF9500", "#FF9F0A"),
-    "green": ("#34C759", "#30D158"),
-    "teal": ("#30B0C7", "#40C8E0"),
-    "cyan": ("#32ADE6", "#64D2FF"),
-    "gray": ("#8E8E93", "#98989D"),
-    "gray2": ("#636366", "#48484A"),
+FONTS = Path(__file__).resolve().parent / "fonts"
+SANS, MONO = "InterTight", "JetBrainsMono"
+STACKS = {
+    SANS: "'Inter Tight', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
+    MONO: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
 }
 
+# Brand colors, the same in both themes.
+ACCENT = "#2b36ff"       # electric cobalt
+ACCENT_DEEP = "#0d1080"
+ACCENT_SOFT = "#b8bdff"
+LIME = "#d4ff3a"
+DARK = "#07080d"
+INK = "#0b0c12"
+
+# Light sits on GitHub's white page, dark on its #0d1117 page.
 THEMES = {
     "light": dict(
-        name="light", hero="#F5F5F7", tile="#F5F5F7", fill="#E8E8ED", label="#1D1D1F",
-        secondary="#6E6E73", tertiary="#86868B", separator="#D2D2D7", accent="#0071E3",
-        on_accent="#FFFFFF", glow_opacity="0.55", wash_opacity="0.10", empty="#E3E3E8",
+        name="light", panel="#e6e8ee", panel_2="#eceef3", ink=INK, ink_2="#2f323c",
+        muted="#5f6473", faint="#80849a", line="#dcdfe6", accent=ACCENT, link=ACCENT,
+        chip="#eceef3", chip_line="#dcdfe6", empty="#eceef3",
+        heat=["#b8bdff", "#7c83ff", ACCENT, ACCENT_DEEP],
     ),
     "dark": dict(
-        name="dark", hero="#000000", tile="#1C1C1E", fill="#2C2C2E", label="#F5F5F7",
-        secondary="#A1A1A6", tertiary="#8E8E93", separator="#38383A", accent="#2997FF",
-        on_accent="#FFFFFF", glow_opacity="0.75", wash_opacity="0.22", empty="#2C2C2E",
+        name="dark", panel=DARK, panel_2="#10121b", ink="#f2f3f7", ink_2="#d5d8e2",
+        muted="#9aa0b4", faint="#6e7489", line="#22263a", accent="#8c93ff", link="#8c93ff",
+        chip="#161925", chip_line="#22263a", empty="#161925",
+        heat=["#232a6b", "#3640c8", "#5a63ff", "#a9aeff"],
     ),
 }
 
 
-def sys(color, t):
-    return SYSTEM[color][0 if t["name"] == "light" else 1]
+# ---------------------------------------------------------------------------
+# Fonts: measuring and embedding
+# ---------------------------------------------------------------------------
+@lru_cache(maxsize=None)
+def _source(family):
+    return (FONTS / f"{family}.woff2").read_bytes()
 
 
-# Rough per-character advance widths (fraction of an em) for a neo-grotesque
-# system face. Good enough to wrap text and size pills without a font engine.
-_NARROW = set("il.,:;'|!ìíjI")
-_SEMI = set("frt()[]-/  ")
-_WIDE = set("mwMW@")
+@lru_cache(maxsize=None)
+def _metrics(family, weight):
+    """Advance widths (in em) for every mapped character at one weight."""
+    font = TTFont(io.BytesIO(_source(family)))
+    axis = font["fvar"].axes[0]
+    font = instancer.instantiateVariableFont(font, {"wght": max(axis.minValue, min(axis.maxValue, weight))})
+    upm = font["head"].unitsPerEm
+    hmtx = font["hmtx"]
+    return {chr(cp): hmtx[name][0] / upm for cp, name in font.getBestCmap().items()}
 
 
-def text_width(text, size, weight=400):
-    w = 0.0
-    for ch in text:
-        if ch in _NARROW:
-            w += 0.26
-        elif ch in _SEMI:
-            w += 0.34
-        elif ch in _WIDE:
-            w += 0.84
-        elif ch.isupper():
-            w += 0.66
-        elif ch.isdigit():
-            w += 0.57
+def text_width(content, size, weight=450, tracking=0.0, mono=False):
+    """Rendered width in px. `tracking` is in em, like CSS letter-spacing."""
+    adv = _metrics(MONO if mono else SANS, weight)
+    return sum(adv.get(ch, 0.55) for ch in content) * size + tracking * size * max(len(content) - 1, 0)
+
+
+def fit(content, size, weight, max_width, tracking=0.0, floor=10):
+    """Largest size (down from `size`) at which the text fits `max_width`."""
+    while size > floor and text_width(content, size, weight, tracking) > max_width:
+        size -= 1
+    return size
+
+
+def wrap(content, size, max_width, weight=450, tracking=0.0, mono=False):
+    rows, row = [], ""
+    for word in content.split(" "):
+        trial = f"{row} {word}" if row else word
+        if not row or text_width(trial, size, weight, tracking, mono) <= max_width:
+            row = trial
         else:
-            w += 0.54
-    return w * size * (1.06 if weight >= 600 else 1.0)
+            rows.append(row)
+            row = word
+    return rows + [row] if row else rows
 
 
-def wrap(text, size, max_width, weight=400):
-    lines, line = [], ""
-    for word in text.split(" "):  # not split(): non-breaking spaces must hold
-        if not word:
-            continue
-        trial = f"{line} {word}" if line else word
-        if text_width(trial, size, weight) <= max_width or not line:
-            line = trial
-        else:
-            lines.append(line)
-            line = word
-    if line:
-        lines.append(line)
-    return lines
+@lru_cache(maxsize=None)
+def _subset(family, chars):
+    opts = subset.Options()
+    opts.flavor = "woff2"
+    opts.layout_features = ["kern", "liga", "calt", "tnum"]
+    opts.name_IDs, opts.notdef_outline, opts.hinting = [], True, False
+    font = TTFont(io.BytesIO(_source(family)))
+    sub = subset.Subsetter(opts)
+    sub.populate(unicodes=[ord(c) for c in chars])
+    sub.subset(font)
+    out = io.BytesIO()
+    font.flavor = "woff2"
+    font.save(out)
+    return base64.b64encode(out.getvalue()).decode()
 
 
-def text(x, y, content, size, fill, weight=400, tracking=0.0, anchor="start", cls="", extra=""):
-    c = f' class="{cls}"' if cls else ""
-    return (f'<text{c} x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
-            f'letter-spacing="{tracking}" text-anchor="{anchor}" fill="{fill}"{extra}>{escape(content)}</text>')
+def _font_face(family, css_name, chars):
+    lo, hi = (100, 900) if family == SANS else (100, 800)
+    return (f"@font-face {{ font-family: '{css_name}'; font-weight: {lo} {hi}; "
+            f"src: url(data:font/woff2;base64,{_subset(family, chars)}) format('woff2'); }}")
 
 
-def lines(x, y, rows, size, leading, fill, weight=400, tracking=0.0):
-    spans = "".join(f'<tspan x="{x}" dy="{0 if i == 0 else leading}">{escape(r)}</tspan>' for i, r in enumerate(rows))
-    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
-            f'letter-spacing="{tracking}" fill="{fill}">{spans}</text>')
+# ---------------------------------------------------------------------------
+# SVG primitives
+# ---------------------------------------------------------------------------
+def text(x, y, content, size, fill, weight=450, tracking=0.0, anchor="start", mono=False, extra=""):
+    """One line of text. Mono text is set uppercase-ready by the caller."""
+    cls = ' class="m"' if mono else ""
+    ls = f' letter-spacing="{tracking * size:.2f}"' if tracking else ""
+    a = f' text-anchor="{anchor}"' if anchor != "start" else ""
+    return (f'<text{cls} x="{_n(x)}" y="{_n(y)}" font-size="{_n(size)}" font-weight="{weight}"{ls}{a} '
+            f'fill="{fill}"{extra}>{escape(content)}</text>')
 
 
-# Section header shared by every content block: small eyebrow, then a large
-# headline with tight tracking (negative tracking grows with size).
-HEADER_H = 150
+def lines(x, y, rows, size, leading, fill, weight=450, tracking=0.0):
+    ls = f' letter-spacing="{tracking * size:.2f}"' if tracking else ""
+    spans = "".join(f'<tspan x="{_n(x)}" dy="{0 if i == 0 else _n(leading)}">{escape(r)}</tspan>' for i, r in enumerate(rows))
+    return f'<text x="{_n(x)}" y="{_n(y)}" font-size="{_n(size)}" font-weight="{weight}"{ls} fill="{fill}">{spans}</text>'
 
 
-def header(eyebrow, title, t, right=""):
-    out = [text(0, 46, eyebrow.upper(), 17, t["tertiary"], 600, 2.4),
-           text(0, 112, title, 56, t["label"], 700, -1.8)]
+def arrow(cx, cy, r, color):
+    """The portfolio's up-right arrow, centred in a disc of radius r."""
+    s = r * 0.42
+    return (f'<path d="M{_n(cx - s)} {_n(cy + s)} L{_n(cx + s)} {_n(cy - s)} M{_n(cx - s * 0.55)} {_n(cy - s)} '
+            f'H{_n(cx + s)} V{_n(cy + s * 0.55)}" fill="none" stroke="{color}" stroke-width="{_n(r * 0.17)}" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def disc(cx, cy, r, fill, ink):
+    return f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(r)}" fill="{fill}"/>' + arrow(cx, cy, r, ink)
+
+
+HEADER_H = 124
+
+
+def header(title, t, right=""):
+    """Section header shared by every block: one heavy, tight headline ending in a cobalt
+    full stop, a quiet note on the right, and a hairline the content hangs from."""
+    head, stop = title[:-1], title[-1]
+    out = [f'<text x="-2" y="80" font-size="56" font-weight="720" letter-spacing="{-0.045 * 56:.2f}" fill="{t["ink"]}">'
+           f'{escape(head)}<tspan fill="{t["accent"]}">{escape(stop)}</tspan></text>',
+           f'<rect y="{HEADER_H - 1}" width="1200" height="1" fill="{t["line"]}"/>']
     if right:
-        out.append(text(1200, 112, right, 19, t["tertiary"], 500, 0, "end"))
+        out.append(text(1200, 80, right, 19, t["muted"], 450, 0, "end"))
     return "".join(out)
 
 
+def svg(width, height, label, body, defs=""):
+    """Wraps a body in an accessible SVG and embeds font subsets for the text it uses."""
+    used = "".join(unescape(s) for s in re.findall(r"<(?:text|tspan)\b[^>]*>([^<]*)", body))
+    chars = "".join(sorted(set(used + " ")))
+    faces = _font_face(SANS, "Inter Tight", chars)
+    style = f"text {{ font-family: {STACKS[SANS]}; }}"
+    if 'class="m"' in body:
+        faces += _font_face(MONO, "JetBrains Mono", chars)
+        style += f" .m {{ font-family: {STACKS[MONO]}; }}"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{_n(width)}" height="{_n(height)}" '
+            f'viewBox="0 0 {_n(width)} {_n(height)}" role="img" aria-label="{escape(label)}">\n'
+            f"<title>{escape(label)}</title>\n"
+            f"<defs>{defs}</defs>\n<style>{faces} {style}</style>\n{body}\n</svg>\n")
 
 
-def svg(width, height, label, body, defs="", style=""):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label)}">
-<title>{escape(label)}</title>
-<defs>{defs}</defs>
-<style>text {{ font-family: {FONT}; }}{style}</style>
-{body}
-</svg>
-"""
+def _n(v):
+    """Short number formatting for SVG attributes."""
+    if isinstance(v, str):
+        return v
+    return f"{v:.1f}".rstrip("0").rstrip(".") if v != int(v) else str(int(v))

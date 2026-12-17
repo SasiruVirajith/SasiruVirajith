@@ -5,12 +5,11 @@ Runs daily in .github/workflows/activity.yml. Locally:  python tools/build_activ
 import json
 import os
 import re
-import sys as _sys
 import urllib.request
 from datetime import date
 from pathlib import Path
 
-from design import HEADER_H, THEMES, header, svg, text
+from design import HEADER_H, THEMES, header, svg, text, text_width
 
 USER = os.environ.get("GITHUB_USER", "SasiruVirajith")
 OUT = Path(__file__).resolve().parent.parent / "assets"
@@ -39,94 +38,63 @@ def contributions():
     return sorted(days.values())
 
 
-def streaks(days):
+def current_streak(days):
     counts = [c for *_, c in days]
-    longest = run = 0
-    for c in counts:
-        run = run + 1 if c else 0
-        longest = max(longest, run)
-    current, i = 0, len(counts) - 1
+    i = len(counts) - 1
     if counts and counts[-1] == 0:  # today may simply not have activity yet
         i -= 1
+    run = 0
     while i >= 0 and counts[i]:
-        current += 1
-        i -= 1
-    return current, longest
+        run, i = run + 1, i - 1
+    return run
 
 
-def stars():
-    repos = json.loads(fetch(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner"))
-    return sum(r["stargazers_count"] for r in repos if not r["fork"])
+def api(path):
+    return json.loads(fetch(f"https://api.github.com/{path}"))
 
 
-def render(t, days, metrics):
-    W = 1200
-    top = HEADER_H
-    pad = 44
-    heat_top = top + 210
-    cols = max(col for _, _, col, _, _ in days) + 1
-    pitch = (W - 2 * pad) / cols
-    cell = pitch - 4.5
-    H = heat_top + 7 * pitch + 78
+def summary(days):
+    """Contribution volume and momentum from the calendar; the rest from the GitHub API."""
+    counts = [c for *_, c in days]
+    streak = current_streak(days)
+    repos = api(f"users/{USER}/repos?type=owner&per_page=100")
+    stars = sum(r["stargazers_count"] for r in repos if not r["fork"])
+    merged = api(f"search/issues?q=author:{USER}+type:pr+is:merged+-user:{USER}&per_page=1")["total_count"]
+    day = lambda n: "day" if n == 1 else "days"
+    return [(f"{sum(counts):,}", "", "Contributions, last 12 months"),
+            (f"{sum(counts[-90:]):,}", "", "In the last 90 days"),
+            (f"{streak}", day(streak), "Current streak"),
+            (f"{len(repos)}", "", "Public repositories"),
+            (f"{stars}", "", "Stars on my repositories"),
+            (f"{merged}", "", "Merged PRs to other repos")]
 
-    out = [header("GitHub", "Activity.", t, right="Updated daily"),
-           f'<rect x="0" y="{top}" width="{W}" height="{H - top}" rx="36" fill="{t["tile"]}"/>']
 
-    col_w = (W - 2 * pad) / len(metrics)
+def render(t, metrics):
+    """The portfolio's "Proof of work.": six facts in a three-column grid of hairline rows."""
+    W, top, cols, row_h = 1200, HEADER_H, 3, 146
+    out = [header("Proof of work.", t, right="Updated daily from GitHub")]
+    col_w = W / cols
     for i, (value, unit, label) in enumerate(metrics):
-        x = pad + i * col_w
-        if i:
-            out.append(f'<line x1="{x - 24:.1f}" x2="{x - 24:.1f}" y1="{top + 44}" y2="{top + 132}" stroke="{t["separator"]}"/>')
-        color = t["accent"] if i == 0 else t["label"]
-        out.append(f'<text x="{x:.1f}" y="{top + 96}" font-size="52" font-weight="700" letter-spacing="-1.6" fill="{color}">{value}'
-                   f'<tspan font-size="22" font-weight="600" letter-spacing="0" fill="{t["secondary"]}" dx="6">{unit}</tspan></text>')
-        out.append(text(f"{x:.1f}", top + 128, label, 18, t["secondary"], 500))
-
-    # Month labels above the first week that starts in each month.
-    seen = set()
-    for d, row, col, _, _ in days:
-        if row == 0 and d.day <= 7 and d.month not in seen and col < cols - 2:
-            seen.add(d.month)
-            out.append(text(f"{pad + col * pitch:.1f}", heat_top - 14, d.strftime("%b"), 15, t["tertiary"], 500))
-
-    opacity = {1: 0.28, 2: 0.5, 3: 0.75, 4: 1.0}
-    for d, row, col, level, count in days:
-        x, y = pad + col * pitch, heat_top + row * pitch
-        fill = f'fill="{t["empty"]}"' if level == 0 else f'fill="{t["accent"]}" fill-opacity="{opacity[level]}"'
-        out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="{cell * 0.28:.1f}" {fill}/>')
-
-    # Legend.
-    ly = heat_top + 7 * pitch + 30
-    lx = W - pad - 5 * (cell + 5) - 44
-    out.append(text(f"{lx - 12:.1f}", f"{ly + cell * 0.72:.1f}", "Less", 15, t["tertiary"], 500, 0, "end"))
-    for i in range(5):
-        fill = f'fill="{t["empty"]}"' if i == 0 else f'fill="{t["accent"]}" fill-opacity="{opacity[i]}"'
-        out.append(f'<rect x="{lx + i * (cell + 5):.1f}" y="{ly:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="{cell * 0.28:.1f}" {fill}/>')
-    out.append(text(f"{lx + 5 * (cell + 5) + 7:.1f}", f"{ly + cell * 0.72:.1f}", "More", 15, t["tertiary"], 500))
-    out.append(text(pad, f"{ly + cell * 0.72:.1f}", f"{days[0][0]:%B %Y} – {days[-1][0]:%B %Y}", 15, t["tertiary"], 500))
-
-    alt = "Activity. " + ", ".join(f"{l}: {v} {u}".strip() for v, u, l in metrics) + "."
-    return svg(W, round(H), alt, "".join(out))
+        r, c = divmod(i, cols)
+        x, y = c * col_w, top + r * row_h
+        vw = text_width(value, 56, 700, -0.04)
+        out.append(text(x - 2, y + 88, value, 56, t["accent"] if i == 0 else t["ink"], 700, -0.04))
+        if unit:
+            out.append(text(x + vw + 8, y + 88, unit, 21, t["muted"], 500))
+        out.append(text(x, y + 120, label.upper(), 15, t["faint"], 500, 0.08, mono=True))
+    rows = -(-len(metrics) // cols)
+    for r in range(1, rows):
+        out.append(f'<rect y="{top + r * row_h}" width="{W}" height="1" fill="{t["line"]}"/>')
+    alt = "Proof of work. " + ", ".join(f"{l}: {v} {u}".strip() for v, u, l in metrics) + "."
+    return svg(W, top + rows * row_h, alt, "".join(out))
 
 
 def main():
     days = contributions()
-    current, longest = streaks(days)
-    total = sum(c for *_, c in days)
-    try:
-        star_count = stars()
-    except Exception as e:  # rate limits shouldn't break the whole section
-        print(f"stars unavailable: {e}", file=_sys.stderr)
-        star_count = None
-    day = lambda n: "day" if n == 1 else "days"
-    metrics = [(f"{total:,}", "", "Contributions in the last year"),
-               (f"{current}", day(current), "Current streak"),
-               (f"{longest}", day(longest), "Longest streak")]
-    if star_count is not None:
-        metrics.append((f"{star_count}", "", "Stars earned"))
+    metrics = summary(days)
     for name, t in THEMES.items():
-        (OUT / f"activity-{name}.svg").write_text(render(t, days, metrics), encoding="utf-8")
-    print(f"{total} contributions, streak {current}/{longest}, stars {star_count}")
+        (OUT / f"activity-{name}.svg").write_text(render(t, metrics), encoding="utf-8")
+    print(", ".join(f"{l}: {v} {u}".strip() for v, u, l in metrics))
 
 
 if __name__ == "__main__":
