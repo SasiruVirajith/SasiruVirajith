@@ -40,13 +40,6 @@ ABOUT_BODY = [
     ("FinTech, AI, data science and MLOps.", "ink"),
 ]
 
-OPTI5 = dict(
-    name="Opti5 Labs.", role="Co-founder", logo="logos/opti5labs.png",
-    url="https://www.opti5labs.com/", domain="opti5labs.com",
-    body="A technology consultancy building enterprise software, AI integrations and web platforms for international clients.",
-    stats=[("25+", "Projects delivered"), ("6", "Service areas")],
-)
-
 LINKS = [  # (file slug, label, glyph, primary)
     ("email", "Email", "mail", True),
     ("linkedin", "LinkedIn", "linkedin", False),
@@ -54,38 +47,42 @@ LINKS = [  # (file slug, label, glyph, primary)
     ("instagram", "Instagram", "instagram", False),
 ]
 
-SPECS = [  # (category, glyph, gradient colors, tools). Every tool needs an entry in tools/fetch_icons.py.
-    ("Languages", "code", ("blue", "indigo"), ["Python", "TypeScript", "JavaScript", "Java", "Kotlin", "C", "C++", "Dart", "Swift", "Bash"]),
-    ("Frontend & Mobile", "window", ("cyan", "blue"), ["React", "Next.js", "Vue", "Tailwind CSS", "Vite", "Redux", "Three.js", "Flutter", "Android"]),
-    ("Backend & APIs", "server", ("indigo", "purple"), ["Node.js", "Express", "FastAPI", "Django", "Flask", "Spring Boot", "GraphQL", "Socket.IO"]),
-    ("Data Science", "chart", ("orange", "pink"), ["pandas", "NumPy", "SciPy", "Polars", "Matplotlib", "Seaborn", "Plotly", "Jupyter", "Power BI"]),
-    ("Machine Learning", "sparkle", ("purple", "pink"), ["PyTorch", "TensorFlow", "Keras", "scikit-learn", "XGBoost", "LightGBM", "Hugging Face", "OpenCV", "LangChain"]),
-    ("MLOps", "loop", ("pink", "orange"), ["MLflow", "DVC", "Airflow", "Kubeflow", "Weights & Biases", "BentoML", "ONNX"]),
-    ("Databases", "cylinder", ("green", "teal"), ["PostgreSQL", "MySQL", "MongoDB", "Redis", "SQLite", "Supabase", "Firebase", "Prisma"]),
-    ("Cloud & DevOps", "cloud", ("cyan", "teal"), ["AWS", "Google Cloud", "Azure", "Vercel", "Cloudflare", "Docker", "Kubernetes", "GitHub Actions", "Linux"]),
-    ("Tools", "sliders", ("gray", "gray2"), ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Postman", "Figma", "Notion"]),
+# Everything that shows up in my own repos, my open-source PRs and the team projects I worked on
+# (OptiLearn, OptiConvo, Medusa, OrziveX),
+# found from each repo"s languages and dependency files. Every tool needs an entry in tools/fetch_icons.py.
+STACK = [  # (category, accent color, tools)
+    ("Languages", "blue", ["Python", "TypeScript", "JavaScript", "Java", "C++", "SQL", "HTML", "CSS", "Sass", "Liquid", "Bash", "PowerShell"]),
+    ("Frontend", "cyan", ["React", "Next.js", "Vite", "Tailwind CSS", "Three.js", "React Three Fiber", "Motion", "GSAP", "Radix UI", "Zustand", "TanStack Query", "React Router", "Recharts", "Konva", "Mermaid", "Bootstrap", "Electron", "PWA"]),
+    ("Backend & APIs", "indigo", ["Node.js", "FastAPI", "Fastify", "Spring Boot", "Pydantic", "Zod", "Swagger", "Shopify", "LiveKit", "Resend", "Cal.com"]),
+    ("AI & LLMs", "purple", ["PyTorch", "Hugging Face", "Sentence Transformers", "Unsloth", "llama.cpp", "LangChain", "LlamaIndex", "Gemini", "Amazon Bedrock", "Vertex AI", "Groq", "FAISS", "Qdrant", "OpenCV", "PaddlePaddle"]),
+    ("Data Science & ML", "pink", ["pandas", "NumPy", "SciPy", "Polars", "scikit-learn", "XGBoost", "LightGBM", "statsmodels", "PyMC", "Stable-Baselines3", "NetworkX", "Plotly", "Dash", "Streamlit", "Jupyter"]),
+    ("Data Eng & MLOps", "orange", ["MLflow", "DVC", "BentoML", "Prefect", "Feast", "Evidently", "Great Expectations", "Apache Kafka", "Apache Spark", "dbt", "DuckDB"]),
+    ("Databases", "green", ["PostgreSQL", "Supabase", "Redis", "SQLite", "Neo4j"]),
+    ("Cloud & DevOps", "teal", ["Cloudflare Workers", "Vercel", "AWS", "Google Cloud", "Docker", "GitHub Actions", "Codecov"]),
+    ("Testing & Tooling", "gray", ["pytest", "Vitest", "Playwright", "Ruff", "mypy", "ESLint", "Prettier", "pre-commit", "Maven", "npm", "Git", "GitHub"]),
 ]
 ICONS = json.loads((Path(__file__).with_name("icons.json")).read_text(encoding="utf-8"))
 
-FEATURED = dict(
-    slug="world-cup-predictor", colors=("green", "teal"),
-    eyebrow="Machine Learning  ·  Sports Analytics",
-    title=["FIFA World Cup 2026", "Predictor."],
-    body="A Gradient Boosting match model, simulated across the entire tournament with Monte Carlo, plus Golden Boot, Glove and Ball predictions.",
-    stats=[("25,000+", "Fixtures trained on"), ("Monte Carlo", "Full-tournament sim"), ("3", "Award predictions")],
-)
-
+# Featured work: a 2 x 2 grid of compact cards. Each card links to `links[0]`; every link also
+# gets its own pill underneath. Keep `body` to about three lines.
 PROJECTS = [
-    dict(slug="optilearn", logo="logos/optilearn.png", color="blue",
-         website="https://opti-learn.com/", domain="opti-learn.com", repo="OptiLearn",
-         eyebrow="EdTech  ·  On-device AI", title="OptiLearn.",
-         body="An offline-first, multilingual learning platform for underserved classrooms. One teacher laptop becomes a local AI learning server.",
-         features=["Works with no internet", "Multilingual tutoring and translation", "Powered by Gemma 4"]),
-    dict(slug="opticonvo", logo="logos/opticonvo.png", color="green",
-         website="https://opticonvo.vercel.app/", domain="opticonvo.vercel.app", repo="OptiConvo",
-         eyebrow="Conversational AI", title="OptiConvo.",
-         body="Rehearse high-stakes conversations with real-time, photorealistic AI avatars, from job interviews to investor pitches.",
-         features=["Live avatars with voice and lip-sync", "30+ languages", "14 built-in personas"]),
+    dict(slug="world-cup-predictor", logo=None, eyebrow="Machine Learning  ·  Sports Analytics",
+         title="World Cup 2026 Predictor.",
+         body="A Gradient Boosting match model trained on 25,000+ fixtures, then simulated across the whole tournament with Monte Carlo.",
+         stats=[("25,000+", "Fixtures trained on"), ("Monte Carlo", "Full-tournament sim"), ("3", "Award predictions")],
+         links=[("GitHub", "github", "https://github.com/SasiruVirajith/fifa-world-cup-2026-predictor")]),
+    dict(slug="optilearn", logo="logos/optilearn.png", eyebrow="EdTech  ·  On-device AI", title="OptiLearn.",
+         body="An offline-first, multilingual learning platform for underserved classrooms, powered by Gemma 4.",
+         stats=[("100+", "Live translation languages"), ("Offline", "No internet needed"), ("Gemma 4", "On-device model")],
+         links=[("Visit website", "web", "https://opti-learn.com/"), ("GitHub", "github", "https://github.com/SasiruVirajith/OptiLearn")]),
+    dict(slug="opticonvo", logo="logos/opticonvo.png", eyebrow="Conversational AI", title="OptiConvo.",
+         body="Rehearse high-stakes conversations, from job interviews to investor pitches, with real-time photorealistic AI avatars.",
+         stats=[("30+", "Languages"), ("14", "Built-in personas"), ("Live", "Voice and lip-sync")],
+         links=[("Visit website", "web", "https://opticonvo.vercel.app/"), ("GitHub", "github", "https://github.com/SasiruVirajith/OptiConvo")]),
+    dict(slug="medusa", logo="logos/medusa.png", eyebrow="Developer Tools  ·  AI", title="Medusa.",
+         body="Maps a codebase, reproduces bugs in a sandbox and races fixes from IBM Bob and IBM Granite against real tests.",
+         stats=[("2", "AI investigators"), ("gVisor", "Sandboxed repro"), ("Tests", "Pick the fix")],
+         links=[("GitHub", "github", "https://github.com/Opti5-Labs/medusa")]),
 ]
 
 # ---------------------------------------------------------------------------
@@ -302,29 +299,6 @@ def about(t):
     return svg(W, round(y + 26), plain, "".join(out), defs)
 
 
-def company_card(t):
-    """Opti5 Labs: logo, role, one line on what the company does, and its track record."""
-    W, H = 1200, 310
-    c = OPTI5
-    logo = base64.b64encode((OUT / c["logo"]).read_bytes()).decode()
-    orange = sys("orange", t)
-    out = [f'<rect width="{W}" height="{H}" rx="36" fill="{t["tile"]}"/>',
-           f'<rect x="44" y="49" width="212" height="212" rx="40" fill="#000000"/>',  # the mark is drawn for a dark ground
-           f'<image href="data:image/png;base64,{logo}" x="72" y="69" width="156" height="170" preserveAspectRatio="xMidYMid meet"/>',
-           text(304, 92, c["role"].upper(), 15, orange, 700, 1.8),
-           text(302, 150, c["name"], 48, t["label"], 700, -1.6)]
-    body = wrap(c["body"], 21, 600)
-    out.append(lines(304, 196, body, 21, 31, t["secondary"]))
-    out.append(text(304, 196 + 31 * (len(body) - 1) + 46, c["domain"] + "  ↗", 19, t["accent"], 600))
-    out.append(f'<line x1="880" x2="880" y1="69" y2="241" stroke="{t["separator"]}"/>')
-    for i, (value, label) in enumerate(c["stats"]):
-        y = 132 + i * 96
-        out.append(text(920, y, value, 44, t["label"], 700, -1.4))
-        out.append(text(920, y + 28, label, 17, t["tertiary"], 500))
-    alt = f'{c["role"]}, {c["name"]}. {c["body"]} ' + " ".join(f"{v} {l}." for v, l in c["stats"])
-    return svg(W, H, alt, "".join(out))
-
-
 def button(label, kind, primary, t):
     """HIG capsule button: drawn 56 tall so it displays at 44pt (the minimum tap target),
     label near 17pt on screen, symbol and label optically centred with equal side padding."""
@@ -400,77 +374,76 @@ def pitch_ball_icon(x, y, size):
 <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R - 0.8:.1f}" fill="none" stroke="url(#spec)" stroke-width="1.6"/>
 """
 
-def featured_card(p, t):
-    W, H = 1200, 520
-    out = [f'<rect width="{W}" height="{H}" rx="36" fill="{t["tile"]}"/>']
-    # Decorative simulation field on the right: dots fading out from a bright core.
-    c1, c2 = sys(p["colors"][0], t), sys(p["colors"][1], t)
-    out.append(f'<defs><radialGradient id="field" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{c1}" stop-opacity="0.9"/>'
-               f'<stop offset="0.6" stop-color="{c2}" stop-opacity="0.35"/><stop offset="1" stop-color="{c2}" stop-opacity="0"/></radialGradient>'
-               f'<mask id="dots"><rect width="{W}" height="{H}" fill="#000"/>')
-    for row in range(17):
-        for col in range(17):
-            out.append(f'<circle cx="{690 + col * 27}" cy="{44 + row * 27}" r="7.5" fill="#fff"/>')
-    out.append('</mask></defs>')
-    out.append('<rect x="660" y="10" width="500" height="500" fill="url(#field)" mask="url(#dots)"/>')
-    out.append(pitch_ball_icon(860, 180, 160))
-
-    out.append(text(56, 92, p["eyebrow"].upper(), 15, t["tertiary"], 600, 1.8))
-    out.append(lines(56, 158, p["title"], 54, 60, t["label"], 700, -1.8))
-    out.append(lines(56, 268, wrap(p["body"], 21, 540), 21, 31, t["secondary"]))
-    sx = 56
-    for value, label in p["stats"]:
-        out.append(text(sx, 420, value, 30, t["label"], 700, -0.6))
-        out.append(text(sx, 448, label, 16, t["tertiary"], 500))
-        sx += max(text_width(value, 30, 700), text_width(label, 16)) + 44
-    out.append(text(56, 486, "View on GitHub  ›", 19, t["accent"], 600))
-    alt = " ".join(p["title"]) + " " + p["body"]
-    return svg(W, H, alt, "".join(out))
-
-
-# The two half-width cards and the four link pills below them sit edge to edge in the
-# README (each image exactly 50% / 25% wide, no whitespace), so the gutters are drawn
-# inside the images. Everything then lines up with the full-width card above at any width.
+# Cards and pills sit edge to edge in the README (each image exactly 50% or 25% wide, no whitespace),
+# so the gutter between the two columns is drawn inside the images.
 GUTTER = 32  # matches the vertical gap GitHub puts between stacked images
 CELL = 600
+CARD_W = CELL - GUTTER / 2
+BODY_W = CARD_W - 80
+
+
+def body_bottom():
+    """Baseline of the longest description, shared by all four cards so their stats line up."""
+    most = max(len(wrap(p["body"], 19, BODY_W)) for p in PROJECTS)
+    return 186 + 28 * (most - 1)
+
+
+def card_height():
+    return round(body_bottom() + 128)
 
 
 def project_card(p, t, side):
-    W, H = CELL - GUTTER / 2, 540
+    """Compact card: icon and eyebrow on one line, then the name and a short description."""
+    H = card_height()
     ox = 0 if side == 0 else GUTTER / 2
-    logo = base64.b64encode((OUT / p["logo"]).read_bytes()).decode()
-    out = [f'<rect width="{W}" height="{H}" rx="36" fill="{t["tile"]}"/>',
-           f'<image href="data:image/png;base64,{logo}" x="34" y="30" width="112" height="112"/>',
-           text(W - 44, 74, p["domain"], 16, t["tertiary"], 500, 0, "end")]
-    out.append(text(48, 186, p["eyebrow"].upper(), 15, t["tertiary"], 600, 1.8))
-    out.append(text(48, 242, p["title"], 46, t["label"], 700, -1.4))
-    body = wrap(p["body"], 21, W - 96)
-    out.append(lines(48, 294, body, 21, 31, t["secondary"]))
-    y = 294 + 31 * (len(body) - 1) + 54
-    color = sys(p["color"], t)
-    for f in p["features"]:
-        out.append(f'<circle cx="56" cy="{y - 6}" r="4" fill="{color}"/>')
-        out.append(text(74, y, f, 19, t["label"], 500))
-        y += 33
-    return svg(CELL, H, p["title"] + " " + p["body"], f'<g transform="translate({ox} 0)">{"".join(out)}</g>')
+    out = [f'<rect width="{CARD_W}" height="{H}" rx="30" fill="{t["tile"]}"/>']
+    if p["logo"]:
+        logo = base64.b64encode((OUT / p["logo"]).read_bytes()).decode()
+        out.append(f'<image href="data:image/png;base64,{logo}" x="34" y="30" width="60" height="60"/>')
+    else:
+        out.append(pitch_ball_icon(36, 32, 56))
+    out.append(text(112, 66, p["eyebrow"].upper(), 14, t["tertiary"], 600, 1.6))
+    size = 34
+    while text_width(p["title"], size, 700) > CARD_W - 76 and size > 26:
+        size -= 1
+    out.append(text(40, 140, p["title"], size, t["label"], 700, -1.0))
+    out.append(lines(40, 186, wrap(p["body"], 19, BODY_W), 19, 28, t["secondary"]))
+    sep = body_bottom() + 30
+    out.append(f'<line x1="40" x2="{CARD_W - 40}" y1="{sep}" y2="{sep}" stroke="{t["separator"]}"/>')
+    vsize, gap = 26, 32
+    while True:
+        widths = [max(text_width(v, vsize, 700), text_width(l, 15, 500)) for v, l in p["stats"]]
+        if sum(widths) + gap * (len(widths) - 1) <= CARD_W - 80 or vsize <= 20:
+            break
+        vsize -= 1
+        gap = max(20, gap - 2)
+    sx = 40
+    for (value, label), w in zip(p["stats"], widths):
+        out.append(text(sx, sep + 44, value, vsize, t["label"], 700, -0.6))
+        out.append(text(sx, sep + 70, label, 15, t["tertiary"], 500))
+        sx += w + gap
+    return svg(CELL, H, p["title"] + " " + p["body"] + " " + " ".join(f"{v} {l}." for v, l in p["stats"]), f'<g transform="translate({ox} 0)">{"".join(out)}</g>')
 
 
-def link_pill(label, kind, t, slot):
-    """One of four controls under the two half cards. `slot` 0-3 is its quarter of the row;
-    each card's width is split into two pills with a gutter between them."""
-    cell, H = CELL / 2, 64
-    W = (CELL - GUTTER / 2 - GUTTER) / 2                     # two pills + one gutter = a card's width
-    card_x = 0 if slot < 2 else CELL + GUTTER / 2            # where this pill's card starts in the row
-    x = card_x + (slot % 2) * (W + GUTTER) - slot * cell     # convert row position to this cell
+def link_pill(label, kind, t, side, index, count):
+    """A link under a card. One link fills the card's width; two split it with a gutter.
+    The image covers the pill's own share of the README row: a quarter, or a half if alone."""
+    H = 52
+    card_x = 0 if side == 0 else CELL + GUTTER / 2
+    W = CARD_W if count == 1 else (CARD_W - GUTTER) / 2
+    x_row = card_x + index * (W + GUTTER)
+    cell = CELL if count == 1 else CELL / 2
+    x = x_row - (side * CELL + index * cell)
     color = t["accent"] if kind == "web" else t["label"]
     icon = (f'<circle cx="12" cy="12" r="9" fill="none" stroke="{color}" stroke-width="1.8"/>'
             f'<path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="{color}" stroke-width="1.8"/>'
             if kind == "web" else f'<path fill="{color}" d="{ICONS["GitHub"]["path"]}"/>')
-    tw = 24 + 10 + text_width(label, 19, 600) * 0.9
+    s_ = 0.8
+    tw = 24 * s_ + 10 + text_width(label, 17, 600) * 0.9
     x0 = x + (W - tw) / 2
     body = (f'<rect x="{x:.1f}" width="{W:.1f}" height="{H}" rx="{H / 2}" fill="{t["tile"]}"/>'
-            f'<g transform="translate({x0:.1f} 20)">{icon}</g>'
-            + text(f"{x0 + 34:.1f}", H / 2 + 7, label, 19, color, 600, -0.1))
+            f'<g transform="translate({x0:.1f} {(H - 24 * s_) / 2:.1f}) scale({s_})">{icon}</g>'
+            + text(f"{x0 + 24 * s_ + 10:.1f}", H / 2 + 6, label, 17, color, 600, -0.1))
     return svg(cell, H, label, body)
 
 
@@ -497,56 +470,46 @@ def bubble(name, bx, by, size, t):
     return "".join(out)
 
 
-def specs(t):
-    """Nine Apple Watch-style clusters: the category icon in the middle, its tools orbiting it,
-    and the tool names written underneath so nothing depends on recognising a logo."""
-    W, cols, gap = 1200, 3, 20
-    tile_w = (W - gap * (cols - 1)) / cols
-    d = 60                                     # tool bubble diameter
-    most = max(len(items) for _, _, _, items in SPECS)
-    orbit = most * (d + 12) / (2 * math.pi)    # same orbit for every tile, sized for the fullest one
-    core = orbit - d / 2 - 12
-    reach = orbit + d / 2
+def chip(name, x, y, t):
+    """A tool: small brand bubble plus its name, on a soft capsule. Returns (svg, width)."""
+    H, d, size = 48, 30, 19
+    w = 9 + d + 10 + text_width(name, size, 500) + 16
+    out = (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{H}" rx="{H / 2}" fill="{t["fill"]}"/>'
+           + bubble(name, x + 9 + d / 2, y + H / 2, d, t)
+           + text(f"{x + 9 + d + 10:.1f}", f"{y + H / 2 + size * 0.36:.1f}", name, size, t["label"], 500, -0.2))
+    return out, w
 
-    total = sum(len(items) for *_, items in SPECS)
+
+def specs(t):
+    """One card, one row per category: the category on the left, its tools as icon chips on the right.
+    Kept short on purpose: only the tools worth being asked about."""
+    W, pad, label_w, gap, row_gap, chip_h = 1200, 44, 236, 10, 10, 48
+    total = sum(len(items) for *_, items in STACK)
     out = [header("Toolbox", "Tech stack.", t, right=f"{total} tools"),
            '<defs><radialGradient id="shine" cx="0.5" cy="0.12" r="0.85">'
            '<stop offset="0" stop-color="#fff" stop-opacity="0.4"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/>'
            '<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>']
-
-    y = HEADER_H
-    for r in range(0, len(SPECS), cols):
-        row = SPECS[r:r + cols]
-        wrapped = []
-        for *_, items in row:
-            joined = "  ·  ".join(i.replace(" ", " ") for i in items)
-            wrapped.append([x.rstrip(" ·") for x in wrap(joined, 20, tile_w - 56)])
-        cluster_top = 36
-        title_y = cluster_top + 2 * reach + 52
-        tile_h = title_y + 22 + 30 * max(len(w) for w in wrapped) + 22
-        for c, ((title, glyph_kind, colors, items), names) in enumerate(zip(row, wrapped)):
-            x = c * (tile_w + gap)
-            cx, cy = x + tile_w / 2, y + cluster_top + reach
-            gid = f"core{r + c}"
-            a, b = sys(colors[0], t), sys(colors[1], t)
-            out.append(f'<rect x="{x:.1f}" y="{y}" width="{tile_w:.1f}" height="{tile_h:.0f}" rx="30" fill="{t["tile"]}"/>')
-            out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{orbit:.1f}" fill="none" stroke="{a}" stroke-opacity="0.22" stroke-width="2"/>')
-            out.append(f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/>'
-                       f'<stop offset="1" stop-color="{b}"/></linearGradient></defs>'
-                       f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{core:.1f}" fill="url(#{gid})"/>'
-                       f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{core:.1f}" fill="url(#shine)"/>')
-            gs = core * 0.95
-            out.append(f'<g transform="translate({cx - gs / 2:.1f} {cy - gs / 2:.1f}) scale({gs / 24:.3f})">{glyph(glyph_kind, "#FFFFFF", a)}</g>')
-            for i, name in enumerate(items):
-                ang = -math.pi / 2 + 2 * math.pi * i / len(items)
-                out.append(bubble(name, cx + orbit * math.cos(ang), cy + orbit * math.sin(ang), d, t))
-            out.append(text(f"{cx:.1f}", y + title_y, title, 26, t["label"], 700, -0.5, "middle"))
-            spans = "".join(f'<tspan x="{cx:.1f}" dy="{0 if k == 0 else 30}">{escape(n)}</tspan>' for k, n in enumerate(names))
-            out.append(f'<text x="{cx:.1f}" y="{y + title_y + 38}" font-size="20" font-weight="500" '
-                       f'text-anchor="middle" fill="{t["secondary"]}">{spans}</text>')
-        y += tile_h + gap
-    alt = "Tech stack. " + " ".join(f"{a}: {', '.join(i)}." for a, _, _, i in SPECS)
-    return svg(W, round(y - gap + 4), alt, "".join(out))
+    rows, y = [], pad
+    for i, (title, color, items) in enumerate(STACK):
+        if i:
+            rows.append(f'<line x1="{pad}" x2="{W - pad}" y1="{y:.1f}" y2="{y:.1f}" stroke="{t["separator"]}"/>')
+            y += 28
+        x0, x, line_y = pad + label_w, pad + label_w, y
+        for name in items:
+            _, w = chip(name, 0, 0, t)
+            if x + w > W - pad and x > x0:
+                x, line_y = x0, line_y + chip_h + row_gap
+            body, w = chip(name, x, line_y, t)
+            rows.append(body)
+            x += w + gap
+        rows.append(f'<circle cx="{pad + 6}" cy="{y + chip_h / 2:.1f}" r="6" fill="{sys(color, t)}"/>')
+        rows.append(text(pad + 24, f"{y + chip_h / 2 + 8:.1f}", title, 22, t["label"], 700, -0.4))
+        y = line_y + chip_h + 28
+    card_h = y - 28 + pad
+    out.append(f'<rect y="{HEADER_H}" width="{W}" height="{card_h:.0f}" rx="36" fill="{t["tile"]}"/>')
+    out.append(f'<g transform="translate(0 {HEADER_H})">' + "".join(rows) + "</g>")
+    alt = "Tech stack. " + " ".join(f"{a}: {', '.join(i)}." for a, _, i in STACK)
+    return svg(W, round(HEADER_H + card_h + 4), alt, "".join(out))
 
 
 def footer(t):
@@ -628,17 +591,15 @@ def main():
         files = {
             f"hero-{name}.svg": hero(t),
             f"about-{name}.svg": about(t),
-            f"opti5-{name}.svg": company_card(t),
             f"featured-header-{name}.svg": section_header("Projects", "Featured work.", t),
-            f"company-header-{name}.svg": section_header("Company", "What I'm building.", t),
-            f"projects/{FEATURED['slug']}-{name}.svg": featured_card(FEATURED, t),
             f"specs-{name}.svg": specs(t),
             f"footer-{name}.svg": footer(t),
         }
-        for side, p in enumerate(PROJECTS):
+        for i, p in enumerate(PROJECTS):
+            side = i % 2
             files[f"projects/{p['slug']}-{name}.svg"] = project_card(p, t, side)
-            files[f"buttons/{p['slug']}-website-{name}.svg"] = link_pill("Visit website", "web", t, side * 2)
-            files[f"buttons/{p['slug']}-github-{name}.svg"] = link_pill("GitHub", "github", t, side * 2 + 1)
+            for k, (label, kind, _) in enumerate(p["links"]):
+                files[f"buttons/{p['slug']}-{kind}-{name}.svg"] = link_pill(label, kind, t, side, k, len(p["links"]))
         for slug, label, kind, primary in LINKS:
             files[f"buttons/{slug}-{name}.svg"] = button(label, kind, primary, t)
         for path, content in files.items():
