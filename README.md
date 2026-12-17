@@ -1,54 +1,33 @@
 <!--
-  Profile README for github.com/SasiruVirajith
-
-  Every section is an SVG drawn from one set of design tokens (tools/design.py),
-  in a light and a dark version that follows the viewer's GitHub theme.
+  Profile README for github.com/SasiruVirajith. Styled after the portfolio site.
+  Each block follows the viewer's GitHub theme. Static SVGs back up the animated GIF banners.
     - Text and content:  edit tools/build_assets.py, then run  python tools/build_assets.py
-    - Activity:          rebuilt daily by .github/workflows/activity.yml
+    - Animated banners:  after rebuilding the SVGs, run  python tools/build_hero_gifs.py
+    - Proof of work:     rebuilt daily by .github/workflows/activity.yml
 -->
 
-<a href="https://github.com/SasiruVirajith"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img alt="Hello, I'm Sasiru Virajith. Software. Data. AI. Software that feels simple. Engineering that isn't. Colombo, Sri Lanka, University of Westminster." src="assets/hero-light.svg" width="100%"></picture></a>
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.gif">
+  <img alt="Sasiru Virajith. Co-founder of Opti5 Labs. Software engineering undergraduate at Westminster (IIT), working across full-stack development and AI with a growing focus on data science. Colombo, Sri Lanka." src="assets/hero-light.gif" width="100%">
+</picture>
 
-<p align="center">
-  <a href="mailto:virajithsasiru@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/email-dark.svg"><img alt="Email" src="assets/buttons/email-light.svg" height="44"></picture></a>&nbsp;
-  <a href="https://www.linkedin.com/in/sasiru-virajith/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark.svg"><img alt="LinkedIn" src="assets/buttons/linkedin-light.svg" height="44"></picture></a>&nbsp;
-  <a href="https://x.com/saziruVR"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/x-dark.svg"><img alt="X" src="assets/buttons/x-light.svg" height="44"></picture></a>&nbsp;
-  <a href="https://www.instagram.com/saziru.vr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/instagram-dark.svg"><img alt="Instagram" src="assets/buttons/instagram-light.svg" height="44"></picture></a>
-</p>
+<p><a href="mailto:virajithsasiru@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/email-dark.svg"><img alt="Email me" src="assets/buttons/email-light.svg" width="19%"></picture></a><a href="https://www.linkedin.com/in/sasiru-virajith/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/linkedin-dark.svg"><img alt="LinkedIn" src="assets/buttons/linkedin-light.svg" width="13%"></picture></a><a href="https://sasiru.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/website-dark.svg"><img alt="sasiru.com" src="assets/buttons/website-light.svg" width="13%"></picture></a></p>
 
-<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-dark.svg"><img alt="Things I've shipped." src="assets/work-light.svg" width="100%"></picture>
+<a href="https://opti-learn.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/optilearn-info-dark.svg"><img alt="OptiLearn. One teacher's laptop becomes an AI tutor for the whole room, with no internet. Visit opti-learn.com." src="assets/projects/optilearn-info-light.svg" width="50%"></picture></a><a href="https://github.com/SasiruVirajith/OptiLearn"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/optilearn-repo-dark.svg"><img alt="Gemma 4 runs locally through Ollama. Students join the laptop's hotspot from any browser, with no app or login. The teacher speaks, Whisper transcribes, and every student reads along in their own language. View OptiLearn on GitHub." src="assets/projects/optilearn-repo-light.svg" width="50%"></picture></a>
+<a href="https://github.com/SasiruVirajith/fifa-world-cup-2026-predictor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/world-cup-predictor-info-dark.svg"><img alt="World Cup 2026 Predictor. My model picks Argentina. The bookmakers pick Spain." src="assets/projects/world-cup-predictor-info-light.svg" width="50%"></picture></a><a href="https://github.com/SasiruVirajith/fifa-world-cup-2026-predictor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/world-cup-predictor-repo-dark.svg"><img alt="Gradient boosting trained on 25,000+ international results going back to 1872, using Elo-style ratings, form and head to head. The official 48-team draw is then played out thousands of times. View World Cup 2026 Predictor on GitHub." src="assets/projects/world-cup-predictor-repo-light.svg" width="50%"></picture></a>
+<a href="https://opticonvo.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/opticonvo-info-dark.svg"><img alt="OptiConvo. Rehearse the hard conversation before it happens. 1st place, technical track. Visit opticonvo.vercel.app." src="assets/projects/opticonvo-info-light.svg" width="50%"></picture></a><a href="https://github.com/SasiruVirajith/OptiConvo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/opticonvo-repo-dark.svg"><img alt="Fourteen personas, from a VC to an angry customer, each a live avatar that talks back with voice and lip-sync. Sliders set mood and hostility, and replies stream a sentence at a time. View OptiConvo on GitHub." src="assets/projects/opticonvo-repo-light.svg" width="50%"></picture></a>
+<a href="https://github.com/Opti5-Labs/medusa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/medusa-info-dark.svg"><img alt="Medusa. AI tools hand you fixes, not proof. Medusa makes every fix earn its place." src="assets/projects/medusa-info-light.svg" width="50%"></picture></a><a href="https://github.com/Opti5-Labs/medusa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/medusa-repo-dark.svg"><img alt="IBM Bob and IBM Granite diagnose each bug without seeing each other's answer. Both fixes race in a gVisor sandbox against a failing test and the repo's own suite. The most tests passed wins. View Medusa on GitHub." src="assets/projects/medusa-repo-light.svg" width="50%"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img alt="I build software end to end. From the interface people touch to the models and infrastructure behind it. I&#39;m a 19-year-old Software Engineering student at the University of Westminster and co-founder of Opti5 Labs, based in Colombo. Right now my focus is FinTech, AI, data science and MLOps." src="assets/about-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img alt="The tools I reach for. Languages: Python, TypeScript, JavaScript, Java, C++, SQL, HTML, CSS, Sass, Liquid, Bash, PowerShell. Frontend: React, Next.js, Vite, Tailwind CSS, Three.js, React Three Fiber, Motion, GSAP, Radix UI, Zustand, TanStack Query, React Router, Recharts, Konva, Mermaid, Bootstrap, Electron, PWA. Backend &amp; APIs: Node.js, FastAPI, Fastify, Spring Boot, Pydantic, Zod, Swagger, Shopify, LiveKit, Resend, Cal.com. AI &amp; LLMs: PyTorch, Hugging Face, Sentence Transformers, Unsloth, llama.cpp, LangChain, LlamaIndex, Gemini, Amazon Bedrock, Vertex AI, Groq, FAISS, Qdrant, OpenCV, PaddlePaddle. Data science &amp; ML: pandas, NumPy, SciPy, Polars, scikit-learn, XGBoost, LightGBM, statsmodels, PyMC, Stable-Baselines3, NetworkX, Plotly, Dash, Streamlit, Jupyter. Data eng &amp; MLOps: MLflow, DVC, BentoML, Prefect, Feast, Evidently, Great Expectations, Apache Kafka, Apache Spark, dbt, DuckDB. Databases: PostgreSQL, Supabase, Redis, SQLite, Neo4j. Cloud &amp; DevOps: Cloudflare Workers, Vercel, AWS, Google Cloud, Docker, GitHub Actions, Codecov. Testing &amp; tooling: pytest, Vitest, Playwright, Ruff, mypy, ESLint, Prettier, pre-commit, Maven, npm, Git, GitHub." src="assets/stack-light.svg" width="100%"></picture>
 
-<br><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Proof of work: contributions over the last 12 months and 90 days, current streak, public repositories, stars and pull requests merged into other repositories." src="assets/activity-light.svg" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/featured-header-dark.svg"><img alt="Featured work." src="assets/featured-header-light.svg" width="100%"></picture>
-
-<p>
-<a href="https://github.com/SasiruVirajith/fifa-world-cup-2026-predictor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/world-cup-predictor-dark.svg"><img alt="World Cup 2026 Predictor. A Gradient Boosting match model trained on 25,000+ fixtures, then simulated across the whole tournament with Monte Carlo." src="assets/projects/world-cup-predictor-light.svg" width="50%"></picture></a><a href="https://opti-learn.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/optilearn-dark.svg"><img alt="OptiLearn. An offline-first, multilingual learning platform for underserved classrooms, powered by Gemma 4." src="assets/projects/optilearn-light.svg" width="50%"></picture></a>
-</p>
-<p>
-<a href="https://github.com/SasiruVirajith/fifa-world-cup-2026-predictor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/world-cup-predictor-github-dark.svg"><img alt="World Cup 2026 Predictor on GitHub" src="assets/buttons/world-cup-predictor-github-light.svg" width="50%"></picture></a><a href="https://opti-learn.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/optilearn-web-dark.svg"><img alt="Visit the OptiLearn website" src="assets/buttons/optilearn-web-light.svg" width="25%"></picture></a><a href="https://github.com/SasiruVirajith/OptiLearn"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/optilearn-github-dark.svg"><img alt="OptiLearn on GitHub" src="assets/buttons/optilearn-github-light.svg" width="25%"></picture></a>
-</p>
-<p>
-<a href="https://opticonvo.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/opticonvo-dark.svg"><img alt="OptiConvo. Rehearse high-stakes conversations, from job interviews to investor pitches, with real-time photorealistic AI avatars." src="assets/projects/opticonvo-light.svg" width="50%"></picture></a><a href="https://github.com/Opti5-Labs/medusa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/medusa-dark.svg"><img alt="Medusa. Maps a codebase, reproduces bugs in a sandbox and races fixes from IBM Bob and IBM Granite against real tests." src="assets/projects/medusa-light.svg" width="50%"></picture></a>
-</p>
-<p>
-<a href="https://opticonvo.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/opticonvo-web-dark.svg"><img alt="Visit the OptiConvo website" src="assets/buttons/opticonvo-web-light.svg" width="25%"></picture></a><a href="https://github.com/SasiruVirajith/OptiConvo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/opticonvo-github-dark.svg"><img alt="OptiConvo on GitHub" src="assets/buttons/opticonvo-github-light.svg" width="25%"></picture></a><a href="https://github.com/Opti5-Labs/medusa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/medusa-github-dark.svg"><img alt="Medusa on GitHub" src="assets/buttons/medusa-github-light.svg" width="50%"></picture></a>
-</p>
-
-<br><br>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/specs-dark.svg"><img alt="Tech stack. Languages: Python, TypeScript, JavaScript, Java, C++, SQL, HTML, CSS, Sass, Liquid, Bash, PowerShell. Frontend: React, Next.js, Vite, Tailwind CSS, Three.js, React Three Fiber, Motion, GSAP, Radix UI, Zustand, TanStack Query, React Router, Recharts, Konva, Mermaid, Bootstrap, Electron, PWA. Backend and APIs: Node.js, FastAPI, Fastify, Spring Boot, Pydantic, Zod, Swagger, Shopify, LiveKit, Resend, Cal.com. AI and LLMs: PyTorch, Hugging Face, Sentence Transformers, Unsloth, llama.cpp, LangChain, LlamaIndex, Gemini, Amazon Bedrock, Vertex AI, Groq, FAISS, Qdrant, OpenCV, PaddlePaddle. Data Science and ML: pandas, NumPy, SciPy, Polars, scikit-learn, XGBoost, LightGBM, statsmodels, PyMC, Stable-Baselines3, NetworkX, Plotly, Dash, Streamlit, Jupyter. Data Eng and MLOps: MLflow, DVC, BentoML, Prefect, Feast, Evidently, Great Expectations, Apache Kafka, Apache Spark, dbt, DuckDB. Databases: PostgreSQL, Supabase, Redis, SQLite, Neo4j. Cloud and DevOps: Cloudflare Workers, Vercel, AWS, Google Cloud, Docker, GitHub Actions, Codecov. Testing and Tooling: pytest, Vitest, Playwright, Ruff, mypy, ESLint, Prettier, pre-commit, Maven, npm, Git, GitHub." src="assets/specs-light.svg" width="100%"></picture>
-
-<br><br>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="GitHub activity: contributions in the last year, current and longest streak, and stars earned." src="assets/activity-light.svg" width="100%"></picture>
-
-<br><br>
-
-<a href="mailto:virajithsasiru@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img alt="Got an idea? Let's build something. Always up for a conversation about FinTech, data and AI. Email virajithsasiru@gmail.com" src="assets/footer-light.svg" width="100%"></picture></a>
-
-<p align="center">
-  <img alt="Profile views" src="https://komarev.com/ghpvc/?username=SasiruVirajith&label=Profile%20views&color=0071e3&style=flat-square">
-</p>
+<a href="mailto:virajithsasiru@gmail.com"><picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/footer-dark-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/footer-light-static.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <img alt="Let's build something good. Open to SE and data internships. I reply within a day. Email virajithsasiru@gmail.com" src="assets/footer-light.svg" width="100%">
+</picture></a>
